@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Click on Steve</title>
+</head>
+<body>
+    <img id="steve"src="https://hips.hearstapps.com/hmg-prod/images/mh-steve-stranger-things-legend-1561499047-1-1561561628.jpg?crop=0.668xw:1.00xh;0.182xw,0&resize=640:*">
+    <h1 id="score">score = 0</h1>
+    <img id="upgrade"src="https://png.pngtree.com/png-vector/20241012/ourmid/pngtree-upgrade-button-symbol-version-technology-png-image_14070086.png">
+</body>
+</html>
+
+
+<script>
+    let score=0
+    document.getElementById("steve").addEventListener("click",scoreGoUp)
+    function scoreGoUp(){
+        score=score+1
+         document.getElementById("score").innerText=score
+        //when you click, score go up, and you can see it
+        //upgrade
+        document.getElementById("upgrade").addEventListener("click",scoreGoWayUp)
+        function scoreGoWayUp(){
+            if(score >= 200) {
+                score = score * 2
+            }
+</script>

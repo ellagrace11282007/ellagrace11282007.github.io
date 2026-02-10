@@ -1,0 +1,39 @@
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Bouncing Box</title>
+  </head>
+  <body>
+    <canvas id="canvas" height="800" width="900"> </canvas>
+  </body>
+</html>
+<script>
+  let canvas = document.getElementById("canvas");
+  setInterval(boxMove, 16);
+  let ctx = canvas.getContext("2d");
+  let x = 20;
+  let y = 30;
+  let directionx = -5;
+  let directiony = -5;
+  ctx.fillRect(x, y, 50, 50);
+  function boxMove() {
+    //change x and y by 5 constantly
+    x = x + directionx;
+    y = y + directiony;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(x, y, 50, 50);
+    if (x === 0) {
+      directionx = -directionx;
+    }
+    if (y === 0) {
+      directiony = -directiony;
+    }
+    if (x === 850) {
+      directionx = -directionx;
+    }
+    if (y === 750) {
+      directiony = -directiony;
+    }
+  }
+</script>
